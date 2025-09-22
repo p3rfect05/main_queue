@@ -6,20 +6,20 @@ import (
 )
 
 type (
-	GetQueue  = get_queue.Handler
-	PostQueue = post_queue.Handler
+	GetQueueHandler  = get_queue.Handler
+	PostQueueHandler = post_queue.Handler
 )
 type Handlers struct {
-	*GetQueue
-	*PostQueue
+	*GetQueueHandler
+	*PostQueueHandler
 }
 
 func New(
-	getQueue *GetQueue,
-	postQueue *PostQueue,
+	getQueueHandler *GetQueueHandler,
+	postQueueHandler *PostQueueHandler,
 ) *Handlers {
 	return &Handlers{
-		GetQueue:  getQueue,
-		PostQueue: postQueue,
+		GetQueueHandler:  getQueueHandler,
+		PostQueueHandler: postQueueHandler,
 	}
 }
