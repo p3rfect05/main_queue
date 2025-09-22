@@ -5,3 +5,9 @@ gen_openapi:
 
 run:  ## Запустить сервис
 	bash -c 'set -a; . ./build/local/.env; set +a; go run cmd/api/main.go'
+
+migr:
+	migrate create -ext cql -dir build/migrations/scylladb/migrations $(name)
+
+migrate_up:
+	migrate -path build/migrations/scylladb -database "cassandra://localhost:9042/priority_mq?x-multi-statement=true&username=cassandra&password=cassandra" up

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
+	"github.com/scylladb/gocqlx/v3"
 	"go.uber.org/zap"
 	"priorityMQ/internal/config"
 )
@@ -15,6 +16,8 @@ type DI struct {
 
 	config *config.Config
 	logger *zap.SugaredLogger
+
+	scyllaDBSession *gocqlx.Session
 
 	// infra
 	metricsShutdown func(context.Context) error

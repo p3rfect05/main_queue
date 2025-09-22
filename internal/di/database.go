@@ -2,7 +2,10 @@ package di
 
 import (
 	"context"
+	"fmt"
+	"github.com/gocql/gocql"
 	"github.com/redis/go-redis/v9"
+	"github.com/scylladb/gocqlx/v3"
 	"log"
 	"time"
 )
@@ -35,4 +38,21 @@ func (d *DI) GetRedis() redis.UniversalClient {
 	d.redis = rdb
 
 	return d.redis
+}
+
+func (d *DI) GetScyllaDB() *gocqlx.Session {
+	if d.scyllaDBSession != nil {
+		return d.scyllaDBSession
+	}
+	cluster := gocql.NewCluster(d.Config().ScyllaDBHosts...)
+	// Wrap session on creation, gocqlx session embeds gocql.Session pointer.
+	session, err := gocqlx.WrapSession(cluster.CreateSession())
+
+	if err != nil {
+		log.Fatal(fmt.Errorf("create scylla session: %w", err))
+	}
+
+	d.scyllaDBSession = &session
+
+	return d.scyllaDBSession
 }
