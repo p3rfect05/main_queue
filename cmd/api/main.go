@@ -1,0 +1,81 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"go.uber.org/zap"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"priorityMQ/internal/di"
+	"priorityMQ/internal/transport/httptransport"
+	"sync"
+	"syscall"
+	"time"
+)
+
+const shutdownContextTimeout = 30 * time.Second
+
+func main() {
+	serverCtx, serverCancel := context.WithCancel(context.Background())
+
+	// configs
+	container := di.New(serverCtx)
+
+	l := container.Logger()
+
+	defer func(l *zap.SugaredLogger) {
+		if err := l.Sync(); err != nil {
+			log.Printf("can`t sync zap logs: %s", err)
+		}
+	}(l)
+
+	httpServer := httptransport.NewServer(
+		container.GetHTTPHandlers(),
+	)
+
+	l.Infof("starting server...")
+
+	go func() {
+		if err := httpServer.Start(fmt.Sprintf(":%d", container.Config().HTTPServerListenPort)); !errors.Is(err, http.ErrServerClosed) {
+			l.Fatal("can't start http server", zap.Error(err))
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+
+	signal.Notify(quit, os.Interrupt, syscall.SIGTERM)
+
+	<-quit
+
+	l.Info("shutdown service")
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), shutdownContextTimeout)
+	defer cancel()
+
+	var serverWg sync.WaitGroup
+
+	shutdownServersFunc := []func(){
+		func() {
+			defer serverWg.Done()
+
+			if err := httpServer.Shutdown(shutdownCtx); err != nil {
+				l.Error("can't stop http server", zap.Error(err))
+			}
+		},
+	}
+
+	serverWg.Add(len(shutdownServersFunc))
+
+	for _, shutdown := range shutdownServersFunc {
+		go shutdown()
+	}
+
+	serverWg.Wait()
+
+	serverCancel()
+
+	container.Shutdown(shutdownCtx)
+}
