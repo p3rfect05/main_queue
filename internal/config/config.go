@@ -15,6 +15,7 @@ type Config struct {
 	HTTPServerListenPort int `envconfig:"HTTP_SERVER_LISTEN_PORT" default:"8010"`
 	Redis                RedisConfig
 	ScyllaDBHosts        []string `envconfig:"SCYLLA_DB_HOSTS" default:"localhost"`
+	PostgresURL          string   `envconfig:"POSTGRES_URL"`
 }
 
 func FromEnv() (*Config, error) {
