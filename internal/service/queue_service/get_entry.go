@@ -6,18 +6,18 @@ import (
 	"priorityMQ/internal/dto"
 )
 
-func (s *Service) GetEntryByPriority(ctx context.Context, priority int) (dto.Message, error) {
-	id, err := s.redisStorage.GetEntryIdByPriority(ctx, priority)
+func (s *Service) GetEntriesByPriority(ctx context.Context, priority int) ([]dto.Message, error) {
+	ids, err := s.redisStorage.GetEntriesIdsByPriority(ctx, priority)
 
 	if err != nil {
-		return dto.Message{}, fmt.Errorf("error get entry by priority from redis: %w", err)
+		return nil, fmt.Errorf("error get entries by priority from redis: %w", err)
 	}
 
-	entry, err := s.scyllaStorage.GetEntryById(ctx, id)
+	entries, err := s.scyllaStorage.GetEntriesByIds(ctx, ids...)
 
 	if err != nil {
-		return dto.Message{}, fmt.Errorf("error get entry by id from scylla: %w", err)
+		return nil, fmt.Errorf("error get entries by id from scylla: %w", err)
 	}
 
-	return entry, nil
+	return entries, nil
 }

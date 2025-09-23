@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/gocql/gocql"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 	"github.com/scylladb/gocqlx/v3"
 	"log"
 	"time"
@@ -42,11 +43,38 @@ func (d *DI) GetPgDatabase() *pgxpool.Pool {
 	return d.pgConn
 }
 
+func (d *DI) GetRedis() redis.UniversalClient {
+	if d.redis != nil {
+		return d.redis
+	}
+
+	cfg := d.Config()
+
+	rdb := redis.NewUniversalClient(&redis.UniversalOptions{ //nolint:exhaustruct
+		Addrs:    []string{cfg.Redis.Address},
+		Password: cfg.Redis.Password,
+		DB:       cfg.Redis.DB,
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), initTimeout)
+	defer cancel()
+
+	if err := rdb.Ping(ctx).Err(); err != nil {
+		log.Fatal(fmt.Errorf("can't ping redis: %w", err))
+	}
+
+	d.redis = rdb
+
+	return d.redis
+}
+
 func (d *DI) GetScyllaDB() *gocqlx.Session {
 	if d.scyllaDBSession != nil {
 		return d.scyllaDBSession
 	}
+
 	cluster := gocql.NewCluster(d.Config().ScyllaDBHosts...)
+	cluster.Keyspace = "priority_mq"
 	// Wrap session on creation, gocqlx session embeds gocql.Session pointer.
 	session, err := gocqlx.WrapSession(cluster.CreateSession())
 

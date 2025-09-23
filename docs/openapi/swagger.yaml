@@ -23,7 +23,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                type: array
+                items:
+                  $ref: '#/components/schemas/MessageResponse'
         '500':
           description: Internal server error.
           content:

@@ -12,13 +12,13 @@ type Service struct {
 }
 
 type ScyllaStorage interface {
-	PostEntry(ctx context.Context, msg dto.Message) error
-	GetEntryById(ctx context.Context, id uuid.UUID) (dto.Message, error)
+	PostEntries(ctx context.Context, msg ...dto.Message) error
+	GetEntriesByIds(ctx context.Context, ids ...uuid.UUID) ([]dto.Message, error)
 }
 
 type RedisStorage interface {
-	PostEntry(ctx context.Context, msg dto.Message) error
-	GetEntryIdByPriority(ctx context.Context, priority int) (uuid.UUID, error)
+	PostEntries(ctx context.Context, msg ...dto.Message) error
+	GetEntriesIdsByPriority(ctx context.Context, priority int) ([]uuid.UUID, error)
 }
 
 func New(scyllaStorage ScyllaStorage, redisStorage RedisStorage) *Service {
