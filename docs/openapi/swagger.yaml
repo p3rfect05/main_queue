@@ -38,20 +38,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              required:
-                - payload
-              properties:
-                payload:
-                  description: Message payload to enqueue.
-                  anyOf:
-                    - type: object
-                    - type: array
-                    - type: string
-                    - type: number
-                    - type: boolean
-                    - type: integer
-                  nullable: true
+              $ref: '#/components/schemas/EnqueueMessageRequest'
       responses:
         '200':
           description: Message enqueued successfully.
@@ -71,6 +58,14 @@ components:
         message:
           type: string
           description: Description of the error.
+    EnqueueMessageRequest:
+        type: object
+        required:
+            - payload
+        properties:
+            payload:
+              type: string
+              description: Message payload to enqueue.
     MessageResponse:
         type: object
         required:
@@ -80,7 +75,7 @@ components:
           - created_at
         properties:
           id:
-            type: integer
+            type: string
             description: Unique identifier of the message.
           priority:
             type: integer
@@ -90,12 +85,6 @@ components:
             format: date-time
             description: Timestamp when the message was created.
           payload:
+            type: string
             description: Arbitrary payload value associated with the message.
-            anyOf:
-              - type: object
-              - type: array
-              - type: string
-              - type: number
-              - type: boolean
-              - type: integer
-            nullable: true
+

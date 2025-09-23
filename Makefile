@@ -11,3 +11,7 @@ migr:
 
 migrate_up:
 	migrate -path build/migrations/scylladb -database "cassandra://localhost:9042/priority_mq?x-multi-statement=true&username=cassandra&password=cassandra" up
+	make schema
+
+schema:
+	schemagen -pkgname scylladb_schema -cluster localhost:9042 -keyspace priority_mq -output gen/scylladb_schema

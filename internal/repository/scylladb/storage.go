@@ -8,5 +8,4 @@ type Storage struct {
 
 func New(session *gocqlx.Session) *Storage {
 	return &Storage{session: session}
-	
 }

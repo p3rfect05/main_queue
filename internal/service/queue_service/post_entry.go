@@ -6,17 +6,17 @@ import (
 	"priorityMQ/internal/dto"
 )
 
-func (s *Service) PostEntries(ctx context.Context, msgs []dto.Message) error {
-	err := s.scyllaStorage.PostEntries(ctx, msgs...)
+func (s *Service) PostEntry(ctx context.Context, msg dto.Message) error {
+	err := s.scyllaStorage.PostEntry(ctx, msg)
 
 	if err != nil {
-		return fmt.Errorf("error post entries to scylla: %w", err)
+		return fmt.Errorf("error post entry to scylladb: %w", err)
 	}
 
-	err = s.fdbStorage.PostEntries(ctx, msgs...)
+	err = s.redisStorage.PostEntry(ctx, msg)
 
 	if err != nil {
-		return fmt.Errorf("error post entries to fdb: %w", err)
+		return fmt.Errorf("error post entry to redis: %w", err)
 	}
 
 	return nil

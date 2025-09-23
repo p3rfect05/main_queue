@@ -12,7 +12,7 @@ import (
 // Handler implements the OpenAPI server interface using the queue use case.
 
 type QueueService interface {
-	GetEntry(ctx context.Context, priority int) (dto.Message, error)
+	GetEntryByPriority(ctx context.Context, priority int) (dto.Message, error)
 }
 type Handler struct {
 	queueService QueueService
@@ -27,15 +27,16 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) GetQueue(c echo.Context, params serverhttp.GetQueueParams) error {
 	ctx := c.Request().Context()
 
-	msg, err := h.queueService.GetEntry(ctx, params.Priority)
+	msg, err := h.queueService.GetEntryByPriority(ctx, params.Priority)
 
 	if err != nil {
 		return c.JSON(http.StatusInternalServerError, serverhttp.ErrorResponse{Message: "failed to retrieve message"})
 	}
 
 	return c.JSON(http.StatusOK, serverhttp.MessageResponse{
-		Id:        msg.Id,
-		CreatedAt: msg.CreatedAt,
+		Id:        msg.Id.String(),
 		Priority:  msg.Priority,
+		Payload:   msg.Payload,
+		CreatedAt: msg.CreatedAt,
 	})
 }
