@@ -3,7 +3,9 @@ package post_queue
 import (
 	"context"
 	"github.com/labstack/echo/v4"
+	"github.com/samber/lo"
 	"log"
+	"net/http"
 	"priorityMQ/gen/serverhttp"
 )
 
@@ -25,17 +27,19 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) PostEnqueue(c echo.Context) error {
 	ctx := c.Request().Context()
 
-	req := &serverhttp.EnqueueMessageRequest{}
+	var reqs []serverhttp.EnqueueMessageRequest
 
-	if err := c.Bind(req); err != nil {
-		return c.JSON(400, serverhttp.ErrorResponse{Message: "invalid request"})
+	if err := c.Bind(reqs); err != nil {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "invalid request"})
 	}
 
-	err := h.queueService.PostEntries(ctx, req.Payload)
+	err := h.queueService.PostEntries(ctx, lo.Map(reqs, func(item serverhttp.EnqueueMessageRequest, _ int) string {
+		return item.Payload
+	})...)
 
 	if err != nil {
 		log.Println(err)
-		return c.JSON(500, serverhttp.ErrorResponse{Message: "failed to post message"})
+		return c.JSON(http.StatusInternalServerError, serverhttp.ErrorResponse{Message: "failed to post message"})
 	}
 
 	return c.JSON(200, nil)

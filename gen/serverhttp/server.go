@@ -13,6 +13,9 @@ import (
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// Acknowledge the processing of a message.
+	// (POST /ack)
+	PostAck(ctx echo.Context) error
 	// Enqueue a new message.
 	// (POST /enqueue)
 	PostEnqueue(ctx echo.Context) error
@@ -24,6 +27,15 @@ type ServerInterface interface {
 // ServerInterfaceWrapper converts echo contexts to parameters.
 type ServerInterfaceWrapper struct {
 	Handler ServerInterface
+}
+
+// PostAck converts echo context to params.
+func (w *ServerInterfaceWrapper) PostAck(ctx echo.Context) error {
+	var err error
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.PostAck(ctx)
+	return err
 }
 
 // PostEnqueue converts echo context to params.
@@ -81,6 +93,7 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 		Handler: si,
 	}
 
+	router.POST(baseURL+"/ack", wrapper.PostAck)
 	router.POST(baseURL+"/enqueue", wrapper.PostEnqueue)
 	router.GET(baseURL+"/queue", wrapper.GetQueue)
 

@@ -18,8 +18,6 @@ func (s *Storage) PostEntries(ctx context.Context, msg ...dto.Message) error {
 	g.SetLimit(1000)
 
 	for _, m := range msg {
-		m := m
-
 		g.Go(func() error {
 			return s.session.
 				Query(scylladb_schema.MessagesById.Insert()).

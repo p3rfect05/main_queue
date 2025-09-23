@@ -50,6 +50,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /ack:
+    post:
+      summary: Acknowledge the processing of a message.
+      requestBody:
+          required: true
+          content:
+            application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/AckMessageRequest'
+      responses:
+        '200':
+          description: Message acknowledged successfully.
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 components:
   schemas:
     ErrorResponse:
@@ -68,6 +88,14 @@ components:
             payload:
               type: string
               description: Message payload to enqueue.
+    AckMessageRequest:
+        type: object
+        required:
+            - id
+        properties:
+            id:
+              type: string
+              description: Unique identifier of the message to acknowledge.
     MessageResponse:
         type: object
         required:

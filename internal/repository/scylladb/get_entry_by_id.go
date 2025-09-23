@@ -22,8 +22,6 @@ func (s *Storage) GetEntriesByIds(ctx context.Context, ids ...uuid.UUID) ([]dto.
 	messages := make([]scylladb_schema.MessagesByIdStruct, len(ids))
 
 	for i, id := range ids {
-		id := id
-
 		g.Go(func() error {
 			return s.session.
 				Query(scylladb_schema.MessagesById.Get()).

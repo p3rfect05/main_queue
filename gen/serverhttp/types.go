@@ -7,6 +7,12 @@ import (
 	"time"
 )
 
+// AckMessageRequest defines model for AckMessageRequest.
+type AckMessageRequest struct {
+	// Id Unique identifier of the message to acknowledge.
+	Id string `json:"id"`
+}
+
 // EnqueueMessageRequest defines model for EnqueueMessageRequest.
 type EnqueueMessageRequest struct {
 	// Payload Message payload to enqueue.
@@ -34,11 +40,17 @@ type MessageResponse struct {
 	Priority int `json:"priority"`
 }
 
+// PostAckJSONBody defines parameters for PostAck.
+type PostAckJSONBody = []AckMessageRequest
+
 // GetQueueParams defines parameters for GetQueue.
 type GetQueueParams struct {
 	// Priority Priority level to query.
 	Priority int `form:"priority" json:"priority"`
 }
+
+// PostAckJSONRequestBody defines body for PostAck for application/json ContentType.
+type PostAckJSONRequestBody = PostAckJSONBody
 
 // PostEnqueueJSONRequestBody defines body for PostEnqueue for application/json ContentType.
 type PostEnqueueJSONRequestBody = EnqueueMessageRequest
