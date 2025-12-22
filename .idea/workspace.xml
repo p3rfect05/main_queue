@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/internal/repository/errors.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/ack.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/dequeue.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/enqueue.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/storage.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/go.imports.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/priorityMQ.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/migrations/scylladb/20250922194313_get_entry_by_id_table.down.cql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/migrations/scylladb/20250922194313_get_entry_by_id_table.up.cql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmd/api/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmd/api/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/openapi/swagger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/openapi/swagger.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gen/serverhttp/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/gen/serverhttp/server.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gen/serverhttp/types.go" beforeDir="false" afterPath="$PROJECT_DIR$/gen/serverhttp/types.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/database.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/database.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/di.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/di.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/http-handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/http-handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/repository.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/repository.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/service.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/dto/message.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/dto/message.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/redis/ack_entry.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/redis/get_entry_id_by_priority.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/redis/post_entry.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/redis/storage.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/scylladb/get_entry_by_id.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/scylladb/post_entry.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/scylladb/storage.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/ack_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/ack_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/get_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/get_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/service.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/ack_entry/ack_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/ack_entry/ack_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/get_queue/handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_queue/handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/post_queue/handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/post_queue/handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/server.go" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Go File" />
+      </list>
+    </option>
+  </component>
+  <component name="GOROOT" url="file:///usr/local/go" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="330S8qosg80olV5E16uiO7ddP3U" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultGoTemplateProperty&quot;: &quot;Go File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginOnboarding&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginStorageMigration&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
+    &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/alexander/GolandProjects/main_queue&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;/Users/voenushkin_aa/GolandProjects/priorityMQ/main.go&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;go.sdk&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;,
+      &quot;cassandra&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/internal/repository/redis" />
+      <recent name="$PROJECT_DIR$/internal" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/build/migrations/scylladb" />
+      <recent name="$PROJECT_DIR$/internal/repository/scylladb" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-f466f9b0953e-146d08934cbf-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-252.27397.100" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-GO-252.27397.100" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="" />
+      <created>1758452339758</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1758452339758</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoProject">
+    <settings-migrated>true</settings-migrated>
+  </component>
+</project>

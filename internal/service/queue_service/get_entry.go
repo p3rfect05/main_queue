@@ -3,21 +3,15 @@ package queue_service
 import (
 	"context"
 	"fmt"
-	"priorityMQ/internal/dto"
+	"main_queue/internal/dto"
 )
 
-func (s *Service) GetEntriesByPriority(ctx context.Context, priority int) ([]dto.Message, error) {
-	ids, err := s.redisStorage.GetEntriesIdsByPriority(ctx, priority)
+func (s *Service) GetEntriesByPriority(ctx context.Context, priority string, numberOfMessages int) ([]dto.Message, error) {
+	msgs, err := s.postgresStorage.GetEntriesByPriority(ctx, priority, numberOfMessages)
 
 	if err != nil {
-		return nil, fmt.Errorf("error get entries by priority from redis: %w", err)
+		return nil, fmt.Errorf("error get entries by priority from postgres: %w", err)
 	}
 
-	entries, err := s.scyllaStorage.GetEntriesByIds(ctx, ids...)
-
-	if err != nil {
-		return nil, fmt.Errorf("error get entries by id from scylla: %w", err)
-	}
-
-	return entries, nil
+	return msgs, nil
 }

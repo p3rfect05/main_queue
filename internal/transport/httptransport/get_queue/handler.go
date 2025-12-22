@@ -5,10 +5,10 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/samber/lo"
 	"log"
+	"main_queue/internal/dto"
 	"net/http"
-	"priorityMQ/internal/dto"
 
-	"priorityMQ/gen/serverhttp"
+	"main_queue/gen/serverhttp"
 )
 
 // Handler implements the OpenAPI server interface using the queue use case.

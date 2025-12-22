@@ -2,29 +2,23 @@ package queue_service
 
 import (
 	"context"
+	"main_queue/internal/dto"
+
 	"github.com/google/uuid"
-	"priorityMQ/internal/dto"
 )
 
 type Service struct {
-	scyllaStorage ScyllaStorage
-	redisStorage  RedisStorage
+	postgresStorage PostgresStorage
 }
 
-type ScyllaStorage interface {
-	PostEntries(ctx context.Context, msg ...dto.Message) error
-	GetEntriesByIds(ctx context.Context, ids ...uuid.UUID) ([]dto.Message, error)
-}
-
-type RedisStorage interface {
-	PostEntries(ctx context.Context, msg ...dto.Message) error
-	GetEntriesIdsByPriority(ctx context.Context, priority int) ([]uuid.UUID, error)
+type PostgresStorage interface {
+	PostEntry(ctx context.Context, msg dto.Message) error
 	AckEntries(ctx context.Context, ids ...uuid.UUID) error
+	GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfEntries int) ([]dto.Message, error)
 }
 
-func New(scyllaStorage ScyllaStorage, redisStorage RedisStorage) *Service {
+func New(postgresStorage PostgresStorage) *Service {
 	return &Service{
-		scyllaStorage: scyllaStorage,
-		redisStorage:  redisStorage,
+		postgresStorage: postgresStorage,
 	}
 }

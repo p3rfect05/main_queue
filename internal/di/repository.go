@@ -1,14 +1,9 @@
 package di
 
 import (
-	"priorityMQ/internal/repository/redis"
-	"priorityMQ/internal/repository/scylladb"
+	"main_queue/internal/repository/postgres"
 )
 
-func (d *DI) GetMessageDataRepo() *scylladb.Storage {
-	return scylladb.New(d.GetScyllaDB())
-}
-
-func (d *DI) GetMessagePriorityRepo() *redis.Storage {
-	return redis.New(d.GetRedis())
+func (d *DI) GetPostgresStorage() *postgres.Storage {
+	return postgres.NewStorage(d.GetPgDatabase())
 }

@@ -7,7 +7,7 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/scylladb/gocqlx/v3"
 	"go.uber.org/zap"
-	"priorityMQ/internal/config"
+	"main_queue/internal/config"
 )
 
 // Container bundles application dependencies.

@@ -1,10 +1,10 @@
 package di
 
 import (
-	"priorityMQ/internal/transport/httptransport"
-	"priorityMQ/internal/transport/httptransport/ack_entry"
-	"priorityMQ/internal/transport/httptransport/get_queue"
-	"priorityMQ/internal/transport/httptransport/post_queue"
+	"main_queue/internal/transport/httptransport"
+	"main_queue/internal/transport/httptransport/ack_entry"
+	"main_queue/internal/transport/httptransport/get_queue"
+	"main_queue/internal/transport/httptransport/post_queue"
 )
 
 func (d *DI) GetHTTPHandlers() *httptransport.Handlers {

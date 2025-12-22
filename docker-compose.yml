@@ -1,41 +1,17 @@
 version: "3.9"
 
 services:
-  scylladb:
-    image: scylladb/scylla:5.2.0
-    container_name: scylladb
-    command:
-      - --smp
-      - "1"
-      - --memory
-      - 1G
-    ports:
-      - "9042:9042"
-      - "9142:9142"
-    volumes:
-      - scylla-data:/var/lib/scylla
-    healthcheck:
-      test: ["CMD-SHELL", "nodetool status | grep -q '\\bUN\\b'" ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
+    postgres:
+        image: postgres:16-alpine
+        ports:
+            - 5432:5432
+        environment:
+            - POSTGRES_PASSWORD=postgres
+            - POSTGRES_USER=postgres
+            - POSTGRES_DB=priority
+        networks:
+            - priority-network
 
-  postgres:
-    image: postgres:14-alpine
-    ports:
-      - 5432:5432
-
-    environment:
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_USER=postgres
-      - POSTGRES_DB=postgres
-  redis:
-    image: redis
-    restart: "always"
-    hostname: redis
-    ports:
-      - "6379:6379"
-
-volumes:
-  scylla-data:
+networks:
+    priority-network:
+        driver: bridge

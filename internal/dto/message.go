@@ -1,13 +1,15 @@
 package dto
 
 import (
-	"github.com/google/uuid"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 type Message struct {
 	Id        uuid.UUID
-	Priority  int
+	Priority  string
 	CreatedAt time.Time
-	Payload   string
+	Namespace string
+	Payload   []byte
 }

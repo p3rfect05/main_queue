@@ -1,120 +1,132 @@
 openapi: 3.0.3
 info:
-  title: Priority Message Queue API
-  version: 1.0.0
-  description: API for enqueuing messages and retrieving them by priority.
+    title: Priority Message Queue API
+    version: 1.0.0
+    description: API for enqueuing binary messages and retrieving them by priority.
 servers:
-  - url: /api
-paths:
-  /queue:
-    get:
-      summary: Retrieve the next message for the given priority.
-      parameters:
-        - in: query
-          name: priority
-          required: true
-          schema:
-            type: integer
-            minimum: 1
-          description: Priority level to query.
-      responses:
-        '200':
-          description: Message retrieved successfully.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/MessageResponse'
-        '500':
-          description: Internal server error.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-  /enqueue:
-    post:
-      summary: Enqueue a new message.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EnqueueMessageRequest'
-      responses:
-        '200':
-          description: Message enqueued successfully.
-        '500':
-          description: Internal server error.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-  /ack:
-    post:
-      summary: Acknowledge the processing of a message.
-      requestBody:
-          required: true
-          content:
-            application/json:
-                schema:
-                  type: array
-                  items:
-                    $ref: '#/components/schemas/AckMessageRequest'
-      responses:
-        '200':
-          description: Message acknowledged successfully.
-        '500':
-          description: Internal server error.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-components:
-  schemas:
-    ErrorResponse:
-      type: object
-      required:
-        - message
-      properties:
-        message:
-          type: string
-          description: Description of the error.
-    EnqueueMessageRequest:
-        type: object
-        required:
-            - payload
-        properties:
-            payload:
-              type: string
-              description: Message payload to enqueue.
-    AckMessageRequest:
-        type: object
-        required:
-            - id
-        properties:
-            id:
-              type: string
-              description: Unique identifier of the message to acknowledge.
-    MessageResponse:
-        type: object
-        required:
-          - id
-          - priority
-          - payload
-          - created_at
-        properties:
-          id:
-            type: string
-            description: Unique identifier of the message.
-          priority:
-            type: integer
-            description: Priority value assigned to the message.
-          created_at:
-            type: string
-            format: date-time
-            description: Timestamp when the message was created.
-          payload:
-            type: string
-            description: Arbitrary payload value associated with the message.
+    - url: /api
 
+paths:
+    /queue:
+        get:
+            summary: Retrieve the next message payload (binary) for the given priority.
+            parameters:
+                - in: query
+                  name: priority
+                  required: true
+                  schema:
+                      type: integer
+                  description: Priority level to query.
+            responses:
+                '200':
+                    description: Binary message payload retrieved successfully.
+                    headers:
+                        X-Message-Id:
+                            description: Unique identifier of the message.
+                            schema:
+                                type: string
+                        X-Priority:
+                            description: Priority value assigned to the message.
+                            schema:
+                                type: integer
+                        X-Created-At:
+                            description: Timestamp when the message was created (RFC3339 / date-time).
+                            schema:
+                                type: string
+                                format: date-time
+                    content:
+                        application/octet-stream:
+                            schema:
+                                type: string
+                                format: binary
+                '204':
+                    description: No message available for this priority.
+                '500':
+                    description: Internal server error.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+
+    /enqueue:
+        post:
+            summary: Enqueue a new binary message.
+            parameters:
+                - in: query
+                  name: priority
+                  required: true
+                  schema:
+                      type: integer
+                  description: Priority level to assign to the message.
+            requestBody:
+                required: true
+                description: Raw binary payload.
+                content:
+                    application/octet-stream:
+                        schema:
+                            type: string
+                            format: binary
+            responses:
+                '200':
+                    description: Message enqueued successfully.
+                    headers:
+                        X-Message-Id:
+                            description: Unique identifier of the message.
+                            schema:
+                                type: string
+                        X-Priority:
+                            description: Priority value assigned to the message.
+                            schema:
+                                type: integer
+                        X-Created-At:
+                            description: Timestamp when the message was created (RFC3339 / date-time).
+                            schema:
+                                type: string
+                                format: date-time
+                '500':
+                    description: Internal server error.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+
+    /ack:
+        post:
+            summary: Acknowledge the processing of one or more messages.
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: array
+                            items:
+                                $ref: '#/components/schemas/AckMessageRequest'
+            responses:
+                '200':
+                    description: Messages acknowledged successfully.
+                '500':
+                    description: Internal server error.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+    schemas:
+        ErrorResponse:
+            type: object
+            required:
+                - message
+            properties:
+                message:
+                    type: string
+                    description: Description of the error.
+
+        AckMessageRequest:
+            type: object
+            required:
+                - id
+            properties:
+                id:
+                    type: string
+                    description: Unique identifier of the message to acknowledge.
