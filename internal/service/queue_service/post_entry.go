@@ -9,10 +9,11 @@ import (
 	"github.com/google/uuid"
 )
 
-func (s *Service) PostEntry(ctx context.Context, payload string, priority string) error {
+func (s *Service) PostEntry(ctx context.Context, namespace, priority string, payload []byte) error {
 	err := s.postgresStorage.PostEntry(ctx, dto.Message{
 		Payload:   payload,
 		Priority:  priority,
+		Namespace: namespace,
 		CreatedAt: time.Now(),
 		Id:        uuid.New(),
 	})

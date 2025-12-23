@@ -5,18 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/internal/logger/logger.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/requeue_expired.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/queue_service/requeue_entries.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmd/api/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmd/api/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/config/config.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/di/di.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/di.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/dto/message.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/dto/message.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/repository/postgres/ack.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/repository/postgres/ack.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/repository/postgres/dequeue.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/repository/postgres/dequeue.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/get_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/get_entry.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/service.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
