@@ -7,40 +7,71 @@ servers:
     - url: /api
 
 paths:
-    /queue:
+    /queue/{id}:
         get:
-            summary: Retrieve the next message payload (binary) for the given priority.
+            operationId: get_message_content
+            summary: Retrieve content of message
             parameters:
-                - in: query
-                  name: priority
-                  required: true
-                  schema:
-                      type: integer
-                  description: Priority level to query.
+                -   in: path
+                    name: id
+                    required: true
+                    schema:
+                        type: string
+                        format: uuid
+                    description: Id of message
             responses:
                 '200':
-                    description: Binary message payload retrieved successfully.
-                    headers:
-                        X-Message-Id:
-                            description: Unique identifier of the message.
-                            schema:
-                                type: string
-                        X-Priority:
-                            description: Priority value assigned to the message.
-                            schema:
-                                type: integer
-                        X-Created-At:
-                            description: Timestamp when the message was created (RFC3339 / date-time).
-                            schema:
-                                type: string
-                                format: date-time
+                    description: Contents of message
                     content:
                         application/octet-stream:
                             schema:
                                 type: string
                                 format: binary
-                '204':
-                    description: No message available for this priority.
+                '404':
+                    description: Internal server error.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                '500':
+                    description: Internal server error.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+
+    /queue:
+        get:
+            summary: Retrieve messages for the given priority.
+            parameters:
+                -   in: query
+                    name: priority
+                    required: true
+                    schema:
+                        type: string
+                    description: Priority level to query.
+                -   in: query
+                    name: namespace
+                    required: true
+                    schema:
+                        type: string
+                    description: Namespace
+                -   in: query
+                    name: number_of_messages
+                    required: true
+                    schema:
+                        type: integer
+                    description: Number of messages to retrieve.
+            responses:
+                '200':
+                    description: Messages retrieved successfully.
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    type: string
+                                    format: uuid
                 '500':
                     description: Internal server error.
                     content:
@@ -53,11 +84,11 @@ paths:
             summary: Enqueue a new binary message.
             parameters:
                 - in: query
-                  name: priority
+                  name: namespace
                   required: true
                   schema:
-                      type: integer
-                  description: Priority level to assign to the message.
+                      type: string
+                  description: Namespace.
             requestBody:
                 required: true
                 description: Raw binary payload.
@@ -69,20 +100,6 @@ paths:
             responses:
                 '200':
                     description: Message enqueued successfully.
-                    headers:
-                        X-Message-Id:
-                            description: Unique identifier of the message.
-                            schema:
-                                type: string
-                        X-Priority:
-                            description: Priority value assigned to the message.
-                            schema:
-                                type: integer
-                        X-Created-At:
-                            description: Timestamp when the message was created (RFC3339 / date-time).
-                            schema:
-                                type: string
-                                format: date-time
                 '500':
                     description: Internal server error.
                     content:
@@ -100,7 +117,8 @@ paths:
                         schema:
                             type: array
                             items:
-                                $ref: '#/components/schemas/AckMessageRequest'
+                                type: string
+                                format: uuid
             responses:
                 '200':
                     description: Messages acknowledged successfully.
@@ -122,11 +140,21 @@ components:
                     type: string
                     description: Description of the error.
 
-        AckMessageRequest:
+        EnqueueResponse:
+            type: object
+            required:
+                - priority
+            properties:
+                priority:
+                    type: string
+                    description: Priority value assigned to the message.
+
+        MessageResponse:
             type: object
             required:
                 - id
             properties:
                 id:
                     type: string
-                    description: Unique identifier of the message to acknowledge.
+                    format: uuid
+                    description: Unique identifier of the message.

@@ -2,17 +2,19 @@ package post_queue
 
 import (
 	"context"
-	"github.com/labstack/echo/v4"
-	"github.com/samber/lo"
+	"io"
 	"log"
 	"main_queue/gen/serverhttp"
 	"net/http"
+	"strings"
+
+	"github.com/labstack/echo/v4"
 )
 
 // Handler implements the OpenAPI server interface using the queue use case.
 
 type QueueService interface {
-	PostEntries(ctx context.Context, payloads ...string) error
+	PostEntry(ctx context.Context, namespace string, headers map[string]string, payload []byte) error
 }
 
 type Handler struct {
@@ -27,20 +29,27 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) PostEnqueue(c echo.Context) error {
 	ctx := c.Request().Context()
 
-	var reqs []serverhttp.EnqueueMessageRequest
-
-	if err := c.Bind(reqs); err != nil {
-		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "invalid request"})
+	payload, err := io.ReadAll(c.Request().Body)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "invalid request body"})
 	}
 
-	err := h.queueService.PostEntries(ctx, lo.Map(reqs, func(item serverhttp.EnqueueMessageRequest, _ int) string {
-		return item.Payload
-	})...)
+	headers := make(map[string]string, len(c.Request().Header))
+	for key, values := range c.Request().Header {
+		headers[key] = strings.Join(values, ",")
+	}
+
+	namespace := c.QueryParam("namespace")
+	if namespace == "" {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "namespace is required"})
+	}
+
+	err = h.queueService.PostEntry(ctx, namespace, headers, payload)
 
 	if err != nil {
 		log.Println(err)
 		return c.JSON(http.StatusInternalServerError, serverhttp.ErrorResponse{Message: "failed to post message"})
 	}
 
-	return c.JSON(200, nil)
+	return c.NoContent(http.StatusOK)
 }

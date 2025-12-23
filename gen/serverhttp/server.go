@@ -9,6 +9,7 @@ import (
 
 	"github.com/labstack/echo/v4"
 	"github.com/oapi-codegen/runtime"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 // ServerInterface represents all server handlers.
@@ -19,9 +20,12 @@ type ServerInterface interface {
 	// Enqueue a new binary message.
 	// (POST /enqueue)
 	PostEnqueue(ctx echo.Context, params PostEnqueueParams) error
-	// Retrieve the next message payload (binary) for the given priority.
+	// Retrieve messages for the given priority.
 	// (GET /queue)
 	GetQueue(ctx echo.Context, params GetQueueParams) error
+	// Retrieve content of message
+	// (GET /queue/{id})
+	GetMessageContent(ctx echo.Context, id openapi_types.UUID) error
 }
 
 // ServerInterfaceWrapper converts echo contexts to parameters.
@@ -44,11 +48,11 @@ func (w *ServerInterfaceWrapper) PostEnqueue(ctx echo.Context) error {
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params PostEnqueueParams
-	// ------------- Required query parameter "priority" -------------
+	// ------------- Required query parameter "namespace" -------------
 
-	err = runtime.BindQueryParameter("form", true, true, "priority", ctx.QueryParams(), &params.Priority)
+	err = runtime.BindQueryParameter("form", true, true, "namespace", ctx.QueryParams(), &params.Namespace)
 	if err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter priority: %s", err))
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter namespace: %s", err))
 	}
 
 	// Invoke the callback with all the unmarshaled arguments
@@ -69,8 +73,38 @@ func (w *ServerInterfaceWrapper) GetQueue(ctx echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter priority: %s", err))
 	}
 
+	// ------------- Required query parameter "namespace" -------------
+
+	err = runtime.BindQueryParameter("form", true, true, "namespace", ctx.QueryParams(), &params.Namespace)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter namespace: %s", err))
+	}
+
+	// ------------- Required query parameter "number_of_messages" -------------
+
+	err = runtime.BindQueryParameter("form", true, true, "number_of_messages", ctx.QueryParams(), &params.NumberOfMessages)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter number_of_messages: %s", err))
+	}
+
 	// Invoke the callback with all the unmarshaled arguments
 	err = w.Handler.GetQueue(ctx, params)
+	return err
+}
+
+// GetMessageContent converts echo context to params.
+func (w *ServerInterfaceWrapper) GetMessageContent(ctx echo.Context) error {
+	var err error
+	// ------------- Path parameter "id" -------------
+	var id openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", ctx.Param("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter id: %s", err))
+	}
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.GetMessageContent(ctx, id)
 	return err
 }
 
@@ -105,5 +139,6 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 	router.POST(baseURL+"/ack", wrapper.PostAck)
 	router.POST(baseURL+"/enqueue", wrapper.PostEnqueue)
 	router.GET(baseURL+"/queue", wrapper.GetQueue)
+	router.GET(baseURL+"/queue/:id", wrapper.GetMessageContent)
 
 }

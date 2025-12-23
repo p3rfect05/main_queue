@@ -3,15 +3,16 @@ package queue_service
 import (
 	"context"
 	"fmt"
-	"main_queue/internal/dto"
+
+	"github.com/google/uuid"
 )
 
-func (s *Service) GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfMessages int) ([]dto.Message, error) {
-	msgs, err := s.postgresStorage.GetEntriesByPriority(ctx, namespace, priority, numberOfMessages)
+func (s *Service) GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfMessages int) ([]uuid.UUID, error) {
+	ids, err := s.postgresStorage.GetEntriesByPriority(ctx, namespace, priority, numberOfMessages)
 
 	if err != nil {
 		return nil, fmt.Errorf("error get entries by priority from postgres: %w", err)
 	}
 
-	return msgs, nil
+	return ids, nil
 }

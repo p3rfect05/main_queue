@@ -9,10 +9,10 @@ import (
 	"github.com/google/uuid"
 )
 
-func (s *Service) PostEntry(ctx context.Context, namespace, priority string, payload []byte) error {
+func (s *Service) PostEntry(ctx context.Context, namespace string, headers map[string]string, payload []byte) error {
 	err := s.postgresStorage.PostEntry(ctx, dto.Message{
 		Payload:   payload,
-		Priority:  priority,
+		Priority:  "",
 		Namespace: namespace,
 		CreatedAt: time.Now(),
 		Id:        uuid.New(),
@@ -22,5 +22,6 @@ func (s *Service) PostEntry(ctx context.Context, namespace, priority string, pay
 		return fmt.Errorf("error post entries to scylladb: %w", err)
 	}
 
+	//TODO resolve priority
 	return nil
 }

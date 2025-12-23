@@ -15,8 +15,9 @@ type Service struct {
 type PostgresStorage interface {
 	PostEntry(ctx context.Context, msg dto.Message) error
 	AckEntries(ctx context.Context, ids ...uuid.UUID) error
-	GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfEntries int) ([]dto.Message, error)
+	GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfEntries int) ([]uuid.UUID, error)
 	RequeueExpired(ctx context.Context, timeout time.Duration, batchSize int) (int, error)
+	GetMessageContentById(ctx context.Context, id uuid.UUID) ([]byte, error)
 }
 
 func New(postgresStorage PostgresStorage) *Service {

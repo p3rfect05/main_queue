@@ -5,9 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/build/local/config.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/message.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/service/queue_service/errors.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/service/queue_service/get_message_content_by_id.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_message_contents/get_message_contents.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/config/config.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/openapi/swagger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/openapi/swagger.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gen/serverhttp/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/gen/serverhttp/server.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gen/serverhttp/types.go" beforeDir="false" afterPath="$PROJECT_DIR$/gen/serverhttp/types.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/postgres/dequeue.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/repository/postgres/dequeue.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/get_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/get_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/service.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/ack_entry/ack_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/ack_entry/ack_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/get_queue/handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_queue/handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/post_queue/handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/post_queue/handler.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

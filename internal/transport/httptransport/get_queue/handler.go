@@ -2,19 +2,19 @@ package get_queue
 
 import (
 	"context"
-	"github.com/labstack/echo/v4"
-	"github.com/samber/lo"
 	"log"
-	"main_queue/internal/dto"
-	"net/http"
-
 	"main_queue/gen/serverhttp"
+	"net/http"
+	"strconv"
+
+	"github.com/google/uuid"
+	"github.com/labstack/echo/v4"
 )
 
 // Handler implements the OpenAPI server interface using the queue use case.
 
 type QueueService interface {
-	GetEntriesByPriority(ctx context.Context, priority int) ([]dto.Message, error)
+	GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfMessages int) ([]uuid.UUID, error)
 }
 type Handler struct {
 	queueService QueueService
@@ -29,19 +29,32 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) GetQueue(c echo.Context, params serverhttp.GetQueueParams) error {
 	ctx := c.Request().Context()
 
-	msgs, err := h.queueService.GetEntriesByPriority(ctx, params.Priority)
+	priority := c.QueryParam("priority")
+	if priority == "" {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "priority is required"})
+	}
+
+	numberOfMessagesRaw := c.QueryParam("number_of_messages")
+	if numberOfMessagesRaw == "" {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "number_of_messages is required"})
+	}
+
+	numberOfMessages, err := strconv.Atoi(numberOfMessagesRaw)
+	if err != nil || numberOfMessages < 1 {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "number_of_messages must be a positive integer"})
+	}
+
+	namespace := c.QueryParam("namespace")
+	if namespace == "" {
+		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "namespace is required"})
+	}
+
+	ids, err := h.queueService.GetEntriesByPriority(ctx, namespace, priority, numberOfMessages)
 
 	if err != nil {
 		log.Println(err)
 		return c.JSON(http.StatusInternalServerError, serverhttp.ErrorResponse{Message: "failed to retrieve message"})
 	}
 
-	return c.JSON(http.StatusOK, lo.Map(msgs, func(msg dto.Message, _ int) serverhttp.MessageResponse {
-		return serverhttp.MessageResponse{
-			Id:        msg.Id.String(),
-			Priority:  msg.Priority,
-			Payload:   msg.Payload,
-			CreatedAt: msg.CreatedAt,
-		}
-	}))
+	return c.JSON(http.StatusOK, ids)
 }

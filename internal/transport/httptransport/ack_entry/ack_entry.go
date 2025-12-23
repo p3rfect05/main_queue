@@ -23,16 +23,16 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) PostAck(c echo.Context) error {
 	ctx := c.Request().Context()
 
-	var reqs []serverhttp.AckMessageRequest
+	var reqs []string
 
-	if err := c.Bind(reqs); err != nil {
+	if err := c.Bind(&reqs); err != nil {
 		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "invalid request"})
 	}
 
 	uuids := make([]uuid.UUID, 0, len(reqs))
 
 	for _, req := range reqs {
-		id, err := uuid.Parse(req.Id)
+		id, err := uuid.Parse(req)
 
 		if err != nil {
 			return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "invalid uuid"})

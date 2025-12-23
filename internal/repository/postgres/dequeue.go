@@ -3,16 +3,15 @@ package postgres
 import (
 	"context"
 	"fmt"
-	"main_queue/internal/dto"
 
 	"github.com/Masterminds/squirrel"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )
 
-func (s *Storage) GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfMessages int) ([]dto.Message, error) {
+func (s *Storage) GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfMessages int) ([]uuid.UUID, error) {
 	if numberOfMessages <= 0 {
-		return []dto.Message{}, nil
+		return nil, nil
 	}
 
 	tx, err := s.pgxPool.BeginTx(ctx, pgx.TxOptions{})
@@ -41,10 +40,9 @@ func (s *Storage) GetEntriesByPriority(ctx context.Context, namespace, priority 
 		     WHERE m.id = picked.id
 		 RETURNING m.id, m.seq
 		 )
-		 SELECT moved.id, p.payload
+		 SELECT id
 		   FROM moved
-		   JOIN payloads p ON p.id = moved.id
-		  ORDER BY moved.seq`,
+		  ORDER seq`,
 		picked,
 	)
 
@@ -60,22 +58,16 @@ func (s *Storage) GetEntriesByPriority(ctx context.Context, namespace, priority 
 
 	defer rows.Close()
 
-	out := make([]dto.Message, 0, numberOfMessages)
+	out := make([]uuid.UUID, 0, numberOfMessages)
 
 	for rows.Next() {
 		var id uuid.UUID
-		var payload []byte
 
-		if err := rows.Scan(&id, &payload); err != nil {
+		if err := rows.Scan(&id); err != nil {
 			return nil, fmt.Errorf("error scanning dequeue batch row %w", err)
 		}
 
-		out = append(out, dto.Message{
-			Id:        id,
-			Namespace: namespace,
-			Priority:  priority,
-			Payload:   payload,
-		})
+		out = append(out, id)
 	}
 
 	if err = tx.Commit(ctx); err != nil {
