@@ -3,11 +3,12 @@ package di
 import (
 	"context"
 	"fmt"
+	"main_queue/internal/config"
+
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 	"github.com/scylladb/gocqlx/v3"
 	"go.uber.org/zap"
-	"main_queue/internal/config"
 )
 
 // Container bundles application dependencies.
@@ -15,7 +16,7 @@ type DI struct {
 	pgConn *pgxpool.Pool
 
 	config *config.Config
-	logger *zap.SugaredLogger
+	logger *zap.Logger
 
 	scyllaDBSession *gocqlx.Session
 
@@ -47,7 +48,7 @@ func (d *DI) Config() *config.Config {
 	return d.config
 }
 
-func (d *DI) Logger() *zap.SugaredLogger {
+func (d *DI) Logger() *zap.Logger {
 	if d.logger != nil {
 		return d.logger
 	}
@@ -56,7 +57,7 @@ func (d *DI) Logger() *zap.SugaredLogger {
 	if err != nil {
 		panic(fmt.Errorf("failed to create logger: %w", err))
 	}
-	d.logger = logger.Sugar()
+	d.logger = logger
 
 	return d.logger
 }

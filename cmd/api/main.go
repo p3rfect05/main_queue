@@ -7,6 +7,7 @@ import (
 	"go.uber.org/zap"
 	"log"
 	"main_queue/internal/di"
+	"main_queue/internal/logger"
 	"main_queue/internal/transport/httptransport"
 	"net/http"
 	"os"
@@ -26,17 +27,21 @@ func main() {
 
 	l := container.Logger()
 
-	defer func(l *zap.SugaredLogger) {
+	serverCtx = logger.NewContext(serverCtx, l)
+
+	defer func(l *zap.Logger) {
 		if err := l.Sync(); err != nil {
 			log.Printf("can`t sync zap logs: %s", err)
 		}
 	}(l)
 
+	container.QueueService().StartRequeue(serverCtx, container.Config().RequeueTimeout, container.Config().RequeueBatch)
+
 	httpServer := httptransport.NewServer(
 		container.GetHTTPHandlers(),
 	)
 
-	l.Infof("starting server...")
+	l.Info("starting server...")
 
 	go func() {
 		if err := httpServer.Start(fmt.Sprintf(":%d", container.Config().HTTPServerListenPort)); !errors.Is(err, http.ErrServerClosed) {

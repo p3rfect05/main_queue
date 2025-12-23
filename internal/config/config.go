@@ -2,20 +2,16 @@ package config
 
 import (
 	"fmt"
+	"time"
+
 	"github.com/kelseyhightower/envconfig"
 )
 
-type RedisConfig struct {
-	Address  string `envconfig:"REDIS_ADDRESS" default:"localhost:6379"`
-	Password string `envconfig:"REDIS_PASSWORD" default:""`
-	DB       int    `envconfig:"REDIS_DATABASE" default:"0"`
-}
-
 type Config struct {
-	HTTPServerListenPort int `envconfig:"HTTP_SERVER_LISTEN_PORT" default:"8010"`
-	Redis                RedisConfig
-	ScyllaDBHosts        []string `envconfig:"SCYLLA_DB_HOSTS" default:"localhost"`
-	PostgresURL          string   `envconfig:"POSTGRES_URL"`
+	HTTPServerListenPort int           `envconfig:"HTTP_SERVER_LISTEN_PORT" default:"8010"`
+	PostgresURL          string        `envconfig:"POSTGRES_URL"`
+	RequeueTimeout       time.Duration `envconfig:"REQUEUE_TIMEOUT" required:"true" default:"1s"`
+	RequeueBatch         int           `envconfig:"REQUEUE_BATCH" required:"true" default:"100"`
 }
 
 func FromEnv() (*Config, error) {

@@ -6,8 +6,8 @@ import (
 	"main_queue/internal/dto"
 )
 
-func (s *Service) GetEntriesByPriority(ctx context.Context, priority string, numberOfMessages int) ([]dto.Message, error) {
-	msgs, err := s.postgresStorage.GetEntriesByPriority(ctx, priority, numberOfMessages)
+func (s *Service) GetEntriesByPriority(ctx context.Context, namespace, priority string, numberOfMessages int) ([]dto.Message, error) {
+	msgs, err := s.postgresStorage.GetEntriesByPriority(ctx, namespace, priority, numberOfMessages)
 
 	if err != nil {
 		return nil, fmt.Errorf("error get entries by priority from postgres: %w", err)

@@ -78,7 +78,7 @@ func (s *Storage) GetEntriesByPriority(ctx context.Context, namespace, priority 
 		})
 	}
 
-	if err := tx.Commit(ctx); err != nil {
+	if err = tx.Commit(ctx); err != nil {
 		return nil, fmt.Errorf("error committing transaction %w", err)
 	}
 

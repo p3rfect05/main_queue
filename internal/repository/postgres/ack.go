@@ -18,13 +18,13 @@ func (s *Storage) AckEntries(ctx context.Context, ids ...uuid.UUID) error {
 		return fmt.Errorf("error building ack query %w", err)
 	}
 
-	ct, err := s.pgxPool.Exec(ctx, query, args...)
+	res, err := s.pgxPool.Exec(ctx, query, args...)
 	if err != nil {
 		return fmt.Errorf("error executing ack query %w", err)
 	}
 
 	// Если хочешь строго: ошибка если нечего подтверждать
-	if ct.RowsAffected() == 0 {
+	if res.RowsAffected() == 0 {
 		return repository.ErrRecordNotFound // либо свой ErrNotFound/ErrNotPending
 	}
 
