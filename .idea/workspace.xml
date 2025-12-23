@@ -5,9 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/build/local/config.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/dto/message.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/dto/message.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/config/config.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
