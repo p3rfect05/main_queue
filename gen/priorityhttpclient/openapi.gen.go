@@ -89,11 +89,11 @@ type GetRulesParams struct {
 	Namespace string `form:"namespace" json:"namespace"`
 }
 
-// GetPriorityJSONRequestBody defines body for GetPriority for application/json ContentType.
-type GetPriorityJSONRequestBody = GetPriorityRequest
+// PostPriorityJSONRequestBody defines body for PostPriority for application/json ContentType.
+type PostPriorityJSONRequestBody = GetPriorityRequest
 
-// UpdateRulesJSONRequestBody defines body for UpdateRules for application/json ContentType.
-type UpdateRulesJSONRequestBody = UpdateRulesRequest
+// PostRulesJSONRequestBody defines body for PostRules for application/json ContentType.
+type PostRulesJSONRequestBody = UpdateRulesRequest
 
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -168,22 +168,22 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 
 // The interface specification for the client above.
 type ClientInterface interface {
-	// GetPriorityWithBody request with any body
-	GetPriorityWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// PostPriorityWithBody request with any body
+	PostPriorityWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	GetPriority(ctx context.Context, body GetPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostPriority(ctx context.Context, body PostPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRules request
 	GetRules(ctx context.Context, params *GetRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateRulesWithBody request with any body
-	UpdateRulesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// PostRulesWithBody request with any body
+	PostRulesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	UpdateRules(ctx context.Context, body UpdateRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostRules(ctx context.Context, body PostRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
-func (c *Client) GetPriorityWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPriorityRequestWithBody(c.Server, contentType, body)
+func (c *Client) PostPriorityWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostPriorityRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -194,8 +194,8 @@ func (c *Client) GetPriorityWithBody(ctx context.Context, contentType string, bo
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetPriority(ctx context.Context, body GetPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPriorityRequest(c.Server, body)
+func (c *Client) PostPriority(ctx context.Context, body PostPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostPriorityRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -218,8 +218,8 @@ func (c *Client) GetRules(ctx context.Context, params *GetRulesParams, reqEditor
 	return c.Client.Do(req)
 }
 
-func (c *Client) UpdateRulesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateRulesRequestWithBody(c.Server, contentType, body)
+func (c *Client) PostRulesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostRulesRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -230,8 +230,8 @@ func (c *Client) UpdateRulesWithBody(ctx context.Context, contentType string, bo
 	return c.Client.Do(req)
 }
 
-func (c *Client) UpdateRules(ctx context.Context, body UpdateRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateRulesRequest(c.Server, body)
+func (c *Client) PostRules(ctx context.Context, body PostRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostRulesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -242,19 +242,19 @@ func (c *Client) UpdateRules(ctx context.Context, body UpdateRulesJSONRequestBod
 	return c.Client.Do(req)
 }
 
-// NewGetPriorityRequest calls the generic GetPriority builder with application/json body
-func NewGetPriorityRequest(server string, body GetPriorityJSONRequestBody) (*http.Request, error) {
+// NewPostPriorityRequest calls the generic PostPriority builder with application/json body
+func NewPostPriorityRequest(server string, body PostPriorityJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewGetPriorityRequestWithBody(server, "application/json", bodyReader)
+	return NewPostPriorityRequestWithBody(server, "application/json", bodyReader)
 }
 
-// NewGetPriorityRequestWithBody generates requests for GetPriority with any type of body
-func NewGetPriorityRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewPostPriorityRequestWithBody generates requests for PostPriority with any type of body
+func NewPostPriorityRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -327,19 +327,19 @@ func NewGetRulesRequest(server string, params *GetRulesParams) (*http.Request, e
 	return req, nil
 }
 
-// NewUpdateRulesRequest calls the generic UpdateRules builder with application/json body
-func NewUpdateRulesRequest(server string, body UpdateRulesJSONRequestBody) (*http.Request, error) {
+// NewPostRulesRequest calls the generic PostRules builder with application/json body
+func NewPostRulesRequest(server string, body PostRulesJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateRulesRequestWithBody(server, "application/json", bodyReader)
+	return NewPostRulesRequestWithBody(server, "application/json", bodyReader)
 }
 
-// NewUpdateRulesRequestWithBody generates requests for UpdateRules with any type of body
-func NewUpdateRulesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewPostRulesRequestWithBody generates requests for PostRules with any type of body
+func NewPostRulesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -410,21 +410,21 @@ func WithBaseURL(baseURL string) ClientOption {
 
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
-	// GetPriorityWithBodyWithResponse request with any body
-	GetPriorityWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetPriorityResponse, error)
+	// PostPriorityWithBodyWithResponse request with any body
+	PostPriorityWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostPriorityResponse, error)
 
-	GetPriorityWithResponse(ctx context.Context, body GetPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*GetPriorityResponse, error)
+	PostPriorityWithResponse(ctx context.Context, body PostPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*PostPriorityResponse, error)
 
 	// GetRulesWithResponse request
 	GetRulesWithResponse(ctx context.Context, params *GetRulesParams, reqEditors ...RequestEditorFn) (*GetRulesResponse, error)
 
-	// UpdateRulesWithBodyWithResponse request with any body
-	UpdateRulesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRulesResponse, error)
+	// PostRulesWithBodyWithResponse request with any body
+	PostRulesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostRulesResponse, error)
 
-	UpdateRulesWithResponse(ctx context.Context, body UpdateRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRulesResponse, error)
+	PostRulesWithResponse(ctx context.Context, body PostRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostRulesResponse, error)
 }
 
-type GetPriorityResponse struct {
+type PostPriorityResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *GetPriorityResponse
@@ -432,7 +432,7 @@ type GetPriorityResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r GetPriorityResponse) Status() string {
+func (r PostPriorityResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -440,7 +440,7 @@ func (r GetPriorityResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetPriorityResponse) StatusCode() int {
+func (r PostPriorityResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -471,7 +471,7 @@ func (r GetRulesResponse) StatusCode() int {
 	return 0
 }
 
-type UpdateRulesResponse struct {
+type PostRulesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON400      *ErrorResponse
@@ -479,7 +479,7 @@ type UpdateRulesResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r UpdateRulesResponse) Status() string {
+func (r PostRulesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -487,28 +487,28 @@ func (r UpdateRulesResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r UpdateRulesResponse) StatusCode() int {
+func (r PostRulesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
 }
 
-// GetPriorityWithBodyWithResponse request with arbitrary body returning *GetPriorityResponse
-func (c *ClientWithResponses) GetPriorityWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetPriorityResponse, error) {
-	rsp, err := c.GetPriorityWithBody(ctx, contentType, body, reqEditors...)
+// PostPriorityWithBodyWithResponse request with arbitrary body returning *PostPriorityResponse
+func (c *ClientWithResponses) PostPriorityWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostPriorityResponse, error) {
+	rsp, err := c.PostPriorityWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetPriorityResponse(rsp)
+	return ParsePostPriorityResponse(rsp)
 }
 
-func (c *ClientWithResponses) GetPriorityWithResponse(ctx context.Context, body GetPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*GetPriorityResponse, error) {
-	rsp, err := c.GetPriority(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostPriorityWithResponse(ctx context.Context, body PostPriorityJSONRequestBody, reqEditors ...RequestEditorFn) (*PostPriorityResponse, error) {
+	rsp, err := c.PostPriority(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetPriorityResponse(rsp)
+	return ParsePostPriorityResponse(rsp)
 }
 
 // GetRulesWithResponse request returning *GetRulesResponse
@@ -520,32 +520,32 @@ func (c *ClientWithResponses) GetRulesWithResponse(ctx context.Context, params *
 	return ParseGetRulesResponse(rsp)
 }
 
-// UpdateRulesWithBodyWithResponse request with arbitrary body returning *UpdateRulesResponse
-func (c *ClientWithResponses) UpdateRulesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRulesResponse, error) {
-	rsp, err := c.UpdateRulesWithBody(ctx, contentType, body, reqEditors...)
+// PostRulesWithBodyWithResponse request with arbitrary body returning *PostRulesResponse
+func (c *ClientWithResponses) PostRulesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostRulesResponse, error) {
+	rsp, err := c.PostRulesWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUpdateRulesResponse(rsp)
+	return ParsePostRulesResponse(rsp)
 }
 
-func (c *ClientWithResponses) UpdateRulesWithResponse(ctx context.Context, body UpdateRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRulesResponse, error) {
-	rsp, err := c.UpdateRules(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostRulesWithResponse(ctx context.Context, body PostRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostRulesResponse, error) {
+	rsp, err := c.PostRules(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseUpdateRulesResponse(rsp)
+	return ParsePostRulesResponse(rsp)
 }
 
-// ParseGetPriorityResponse parses an HTTP response from a GetPriorityWithResponse call
-func ParseGetPriorityResponse(rsp *http.Response) (*GetPriorityResponse, error) {
+// ParsePostPriorityResponse parses an HTTP response from a PostPriorityWithResponse call
+func ParsePostPriorityResponse(rsp *http.Response) (*PostPriorityResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetPriorityResponse{
+	response := &PostPriorityResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -610,15 +610,15 @@ func ParseGetRulesResponse(rsp *http.Response) (*GetRulesResponse, error) {
 	return response, nil
 }
 
-// ParseUpdateRulesResponse parses an HTTP response from a UpdateRulesWithResponse call
-func ParseUpdateRulesResponse(rsp *http.Response) (*UpdateRulesResponse, error) {
+// ParsePostRulesResponse parses an HTTP response from a PostRulesWithResponse call
+func ParsePostRulesResponse(rsp *http.Response) (*PostRulesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &UpdateRulesResponse{
+	response := &PostRulesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

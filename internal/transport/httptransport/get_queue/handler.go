@@ -5,7 +5,6 @@ import (
 	"log"
 	"main_queue/gen/serverhttp"
 	"net/http"
-	"strconv"
 
 	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"
@@ -29,27 +28,19 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) GetQueue(c echo.Context, params serverhttp.GetQueueParams) error {
 	ctx := c.Request().Context()
 
-	priority := c.QueryParam("priority")
-	if priority == "" {
+	if params.Priority == "" {
 		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "priority is required"})
 	}
 
-	numberOfMessagesRaw := c.QueryParam("number_of_messages")
-	if numberOfMessagesRaw == "" {
-		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "number_of_messages is required"})
-	}
-
-	numberOfMessages, err := strconv.Atoi(numberOfMessagesRaw)
-	if err != nil || numberOfMessages < 1 {
+	if params.NumberOfMessages < 1 {
 		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "number_of_messages must be a positive integer"})
 	}
 
-	namespace := c.QueryParam("namespace")
-	if namespace == "" {
+	if params.Priority == "" {
 		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "namespace is required"})
 	}
 
-	ids, err := h.queueService.GetEntriesByPriority(ctx, namespace, priority, numberOfMessages)
+	ids, err := h.queueService.GetEntriesByPriority(ctx, params.Namespace, params.Priority, params.NumberOfMessages)
 
 	if err != nil {
 		log.Println(err)

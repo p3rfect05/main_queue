@@ -10,6 +10,9 @@ import (
 )
 
 func (s *Storage) AckEntries(ctx context.Context, ids ...uuid.UUID) error {
+	if len(ids) == 0 {
+		return nil
+	}
 	query, args, err := s.queryBuilder.
 		Delete("messages").
 		Where(squirrel.Eq{"id": ids, "state": "pending"}).

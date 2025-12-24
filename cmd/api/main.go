@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"go.uber.org/zap"
 	"log"
 	"main_queue/internal/di"
 	"main_queue/internal/logger"
@@ -15,6 +14,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"go.uber.org/zap"
 )
 
 const shutdownContextTimeout = 30 * time.Second
@@ -35,7 +36,7 @@ func main() {
 		}
 	}(l)
 
-	container.QueueService().StartRequeue(serverCtx, container.Config().RequeueTimeout, container.Config().RequeueBatch)
+	container.QueueService().StartRequeue(serverCtx, container.Config().RequeueTimeoutSeconds, container.Config().RequeueBatch)
 
 	httpServer := httptransport.NewServer(
 		container.GetHTTPHandlers(),

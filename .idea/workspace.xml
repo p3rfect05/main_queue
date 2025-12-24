@@ -5,17 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/docs/external/client-swagger.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/repository/http-client/client.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/repository/http-client/resolve_priority.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/oapi-codegen.client.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/oapi-codegen.server.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/di/http-client.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/internal/repository/priority_client/resolve_priority.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/openapi/swagger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/openapi/server-swagger.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gen/scylladb_schema/scylladb_schema.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/gen/serverhttp/server.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/gen/serverhttp/types.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cmd/api/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmd/api/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/external/client-swagger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/external/client-swagger.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gen/priorityhttpclient/openapi.gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/gen/priorityhttpclient/openapi.gen.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/config/config.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/http-handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/http-handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/repository.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/repository.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/di/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/service.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/http-client/client.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/repository/priority_client/client.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/http-client/resolve_priority.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/repository/postgres/ack.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/repository/postgres/ack.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/service.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/get_message_contents/get_message_contents.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_message_contents/get_message_contents.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/get_queue/handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_queue/handler.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/post_queue/handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/post_queue/handler.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

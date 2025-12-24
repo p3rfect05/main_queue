@@ -12,7 +12,6 @@ paths:
             tags:
                 - rules
             description: Получить правила приоритета по неймспейсу
-            operationId: get_rules
             parameters:
                 -   in: query
                     name: namespace
@@ -43,7 +42,6 @@ paths:
             tags:
                 - rules
             description: Обновить правила у неймспейса
-            operationId: update_rules
             requestBody:
                 description: Новые правила для неймспейса
                 content:
@@ -71,7 +69,6 @@ paths:
             tags:
                 - priority
             description: Получить приоритет
-            operationId: get_priority
             requestBody:
                 description: Заголовки и неймспейс
                 content:

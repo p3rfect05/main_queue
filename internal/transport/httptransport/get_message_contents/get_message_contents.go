@@ -13,7 +13,7 @@ import (
 )
 
 type QueueService interface {
-	GetMessageContent(ctx context.Context, id uuid.UUID) ([]byte, error)
+	GetMessageContentById(ctx context.Context, id uuid.UUID) ([]byte, error)
 }
 type Handler struct {
 	queueService QueueService
@@ -26,7 +26,7 @@ func New(queueService QueueService) *Handler {
 func (h *Handler) GetMessageContent(c echo.Context, id openapi_types.UUID) error {
 	ctx := c.Request().Context()
 
-	contents, err := h.queueService.GetMessageContent(ctx, id)
+	contents, err := h.queueService.GetMessageContentById(ctx, id)
 
 	switch {
 	case err == nil:

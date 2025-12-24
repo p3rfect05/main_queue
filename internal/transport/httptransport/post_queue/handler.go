@@ -26,7 +26,7 @@ func New(queueService QueueService) *Handler {
 	return &Handler{queueService: queueService}
 }
 
-func (h *Handler) PostEnqueue(c echo.Context) error {
+func (h *Handler) PostEnqueue(c echo.Context, params serverhttp.PostEnqueueParams) error {
 	ctx := c.Request().Context()
 
 	payload, err := io.ReadAll(c.Request().Body)
@@ -39,12 +39,11 @@ func (h *Handler) PostEnqueue(c echo.Context) error {
 		headers[key] = strings.Join(values, ",")
 	}
 
-	namespace := c.QueryParam("namespace")
-	if namespace == "" {
+	if params.Namespace == "" {
 		return c.JSON(http.StatusBadRequest, serverhttp.ErrorResponse{Message: "namespace is required"})
 	}
 
-	err = h.queueService.PostEntry(ctx, namespace, headers, payload)
+	err = h.queueService.PostEntry(ctx, params.Namespace, headers, payload)
 
 	if err != nil {
 		log.Println(err)

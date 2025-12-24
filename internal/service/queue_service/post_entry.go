@@ -10,9 +10,15 @@ import (
 )
 
 func (s *Service) PostEntry(ctx context.Context, namespace string, headers map[string]string, payload []byte) error {
-	err := s.postgresStorage.PostEntry(ctx, dto.Message{
+	priority, err := s.priorityStorage.GetPriority(ctx, namespace, headers)
+
+	if err != nil {
+		return fmt.Errorf("error getting priority %w", err)
+	}
+
+	err = s.postgresStorage.PostEntry(ctx, dto.Message{
 		Payload:   payload,
-		Priority:  "",
+		Priority:  priority,
 		Namespace: namespace,
 		CreatedAt: time.Now(),
 		Id:        uuid.New(),
@@ -22,6 +28,5 @@ func (s *Service) PostEntry(ctx context.Context, namespace string, headers map[s
 		return fmt.Errorf("error post entries to scylladb: %w", err)
 	}
 
-	//TODO resolve priority
 	return nil
 }
