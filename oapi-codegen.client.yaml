@@ -1,0 +1,7 @@
+package: priorityhttpclient
+
+generate:
+    models: true
+    client: true
+
+output: gen/priorityhttpclient/openapi.gen.go

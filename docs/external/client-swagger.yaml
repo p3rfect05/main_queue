@@ -1,0 +1,200 @@
+openapi: 3.0.1
+info:
+    title: MVP HTTP API
+    description: This is MVP demo.
+    contact: {}
+    version: "1.0"
+servers:
+    - url: /
+paths:
+    /rules:
+        get:
+            tags:
+                - rules
+            description: Получить правила приоритета по неймспейсу
+            operationId: get_rules
+            parameters:
+                -   in: query
+                    name: namespace
+                    schema:
+                        type: string
+                    required: true
+                    description: Имя неймспейса
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RulesResponse'
+                "404":
+                    description: Bad Request
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                "500":
+                    description: Bad Request
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+        post:
+            tags:
+                - rules
+            description: Обновить правила у неймспейса
+            operationId: update_rules
+            requestBody:
+                description: Новые правила для неймспейса
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/UpdateRulesRequest"
+                required: true
+            responses:
+                "200":
+                    description: OK
+                "400":
+                    description: Bad Request
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                "500":
+                    description: Bad Request
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+    /priority:
+        post:
+            tags:
+                - priority
+            description: Получить приоритет
+            operationId: get_priority
+            requestBody:
+                description: Заголовки и неймспейс
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/GetPriorityRequest"
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/GetPriorityResponse"
+                "500":
+                    description: Bad Request
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+components:
+    schemas:
+        ErrorResponse:
+            type: object
+            required:
+                - message
+            properties:
+                message:
+                    type: string
+        GetPriorityRequest:
+            type: object
+            required:
+                - headers
+                - namespace
+            properties:
+                headers:
+                    type: object
+                    additionalProperties:
+                        type: string
+                namespace:
+                    type: string
+        GetPriorityResponse:
+            type: object
+            required:
+                - priority
+            properties:
+                priority:
+                    type: string
+        UpdateRulesRequest:
+            type: object
+            properties:
+                namespace:
+                    type: string
+                priority_scale:
+                    type: array
+                    items:
+                        type: string
+                header_rules:
+                    type: object
+                    additionalProperties:
+                        $ref: "#/components/schemas/HeaderRule"
+                default_priority:
+                    type: string
+                strategy:
+                    $ref: "#/components/schemas/Strategy"
+            required:
+                - namespace
+                - priority_scale
+                - header_rules
+                - default_priority
+                - strategy
+        RulesResponse:
+            type: object
+            properties:
+                priority_scale:
+                    type: array
+                    items:
+                        type: string
+                header_rules:
+                    type: object
+                    additionalProperties:
+                        $ref: "#/components/schemas/HeaderRule"
+                default_priority:
+                    type: string
+                strategy:
+                    $ref: "#/components/schemas/Strategy"
+            required:
+                - priority_scale
+                - header_rules
+                - default_priority
+                - strategy
+        HeaderRule:
+            type: object
+            properties:
+                default_priority:
+                    type: string
+                value_to_priority:
+                    type: object
+                    additionalProperties:
+                        type: string
+            required:
+                - default_priority
+                - value_to_priority
+        Strategy:
+            type: object
+            properties:
+                strategy_type:
+                    type: string
+                    enum:
+                        - MAX
+                        - MIN
+                        - AVG
+                        - FIRSTMATCH
+                header_order:
+                    type: array
+                    items:
+                        type: string
+                avg_algorithm:
+                    type: string
+                    enum:
+                        - Ceil
+                        - Floor
+                        - Round
+            required:
+                - header_order
+                - strategy_type

@@ -12,6 +12,36 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ErrorResponse defines model for ErrorResponse.
+type ErrorResponse struct {
+	// Message Description of the error.
+	Message string `json:"message"`
+}
+
+// PostAckJSONBody defines parameters for PostAck.
+type PostAckJSONBody = []openapi_types.UUID
+
+// PostEnqueueParams defines parameters for PostEnqueue.
+type PostEnqueueParams struct {
+	// Namespace Namespace.
+	Namespace string `form:"namespace" json:"namespace"`
+}
+
+// GetQueueParams defines parameters for GetQueue.
+type GetQueueParams struct {
+	// Priority Priority level to query.
+	Priority string `form:"priority" json:"priority"`
+
+	// Namespace Namespace
+	Namespace string `form:"namespace" json:"namespace"`
+
+	// NumberOfMessages Number of messages to retrieve.
+	NumberOfMessages int `form:"number_of_messages" json:"number_of_messages"`
+}
+
+// PostAckJSONRequestBody defines body for PostAck for application/json ContentType.
+type PostAckJSONRequestBody = PostAckJSONBody
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 	// Acknowledge the processing of one or more messages.

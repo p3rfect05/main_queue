@@ -1,6 +1,6 @@
 gen_openapi:
-	oapi-codegen -package serverhttp -generate types -o gen/serverhttp/types.go docs/openapi/swagger.yaml
-	oapi-codegen -package serverhttp -generate server -o gen/serverhttp/server.go docs/openapi/swagger.yaml
+	oapi-codegen -config oapi-codegen.client.yaml docs/external/client-swagger.yaml
+	oapi-codegen -config oapi-codegen.server.yaml docs/openapi/server-swagger.yaml
 
 
 run:  ## Запустить сервис
