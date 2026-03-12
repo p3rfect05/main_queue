@@ -6,9 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/local/config.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

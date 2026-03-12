@@ -8,8 +8,8 @@ run:  ## Запустить сервис
 
 
 pg_migr:
-	migrate create -ext sql -dir build/migrations/postgres/migrations $(name)
+	migrate create -ext sql -dir build/migrations $(name)
 
 
 pg_migrate_up:
-	migrate -path build/migrations/postgres -database "postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable&x-multi-statement=true" up
+	migrate -path build/migrations -database "postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable&x-multi-statement=true" up
