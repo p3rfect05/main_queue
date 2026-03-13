@@ -11,5 +11,5 @@ type Message struct {
 	Priority  string
 	CreatedAt time.Time
 	Namespace string
-	Payload   []byte
+	Payload   any
 }

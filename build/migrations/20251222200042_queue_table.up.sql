@@ -27,7 +27,7 @@ CREATE INDEX IF NOT EXISTS messages_pending_timeout_idx
 
 CREATE TABLE payloads (
       id         uuid PRIMARY KEY,
-      payload    bytea NOT NULL,
+      payload    jsonb NOT NULL,
       created_at timestamptz NOT NULL DEFAULT now(),
 
       CONSTRAINT payloads_messages_fk
