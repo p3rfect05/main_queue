@@ -2,44 +2,11 @@ openapi: 3.0.3
 info:
     title: Priority Message Queue API
     version: 1.0.0
-    description: API for enqueuing binary messages and retrieving them by priority.
+    description: API for enqueuing JSON messages and retrieving them by priority.
 servers:
     - url: /api
 
 paths:
-    /queue/{id}:
-        get:
-            operationId: get_message_content
-            summary: Retrieve content of message
-            parameters:
-                -   in: path
-                    name: id
-                    required: true
-                    schema:
-                        type: string
-                        format: uuid
-                    description: Id of message
-            responses:
-                '200':
-                    description: Contents of message
-                    content:
-                        application/octet-stream:
-                            schema:
-                                type: string
-                                format: binary
-                '404':
-                    description: Internal server error.
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/ErrorResponse'
-                '500':
-                    description: Internal server error.
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/ErrorResponse'
-
     /queue:
         get:
             summary: Retrieve messages for the given priority.
@@ -70,8 +37,7 @@ paths:
                             schema:
                                 type: array
                                 items:
-                                    type: string
-                                    format: uuid
+                                    $ref: '#/components/schemas/MessagesResponse'
                 '500':
                     description: Internal server error.
                     content:
@@ -81,7 +47,7 @@ paths:
 
     /enqueue:
         post:
-            summary: Enqueue a new binary message.
+            summary: Enqueue a new JSON message.
             parameters:
                 - in: query
                   name: namespace
@@ -91,12 +57,11 @@ paths:
                   description: Namespace.
             requestBody:
                 required: true
-                description: Raw binary payload.
+                description: Arbitrary JSON payload.
                 content:
-                    application/octet-stream:
+                    application/json:
                         schema:
-                            type: string
-                            format: binary
+                            x-go-type: any
             responses:
                 '200':
                     description: Message enqueued successfully.
@@ -148,13 +113,38 @@ components:
                 priority:
                     type: string
                     description: Priority value assigned to the message.
-
+        MessagesResponse:
+            type: object
+            required:
+                - messages
+            properties:
+                messages:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/MessageResponse'
         MessageResponse:
             type: object
             required:
                 - id
+                - priority
+                - created_at
+                - namespace
+                - payload
             properties:
                 id:
                     type: string
                     format: uuid
                     description: Unique identifier of the message.
+                priority:
+                    type: string
+                    description: Message priority.
+                created_at:
+                    type: string
+                    format: date-time
+                    description: Message creation time.
+                namespace:
+                    type: string
+                    description: Message namespace.
+                payload:
+                    x-go-type: any
+                    description: Message payload.

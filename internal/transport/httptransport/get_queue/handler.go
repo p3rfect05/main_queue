@@ -47,5 +47,6 @@ func (h *Handler) GetQueue(c echo.Context, params serverhttp.GetQueueParams) err
 		return c.JSON(http.StatusInternalServerError, serverhttp.ErrorResponse{Message: "failed to retrieve message"})
 	}
 
+	serverhttp.MessagesResponse{}
 	return c.JSON(http.StatusOK, ids)
 }

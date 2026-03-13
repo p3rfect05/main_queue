@@ -6,6 +6,7 @@ package serverhttp
 import (
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/labstack/echo/v4"
 	"github.com/oapi-codegen/runtime"
@@ -18,8 +19,34 @@ type ErrorResponse struct {
 	Message string `json:"message"`
 }
 
+// MessageResponse defines model for MessageResponse.
+type MessageResponse struct {
+	// CreatedAt Message creation time.
+	CreatedAt time.Time `json:"created_at"`
+
+	// Id Unique identifier of the message.
+	Id openapi_types.UUID `json:"id"`
+
+	// Namespace Message namespace.
+	Namespace string `json:"namespace"`
+
+	// Payload Message payload.
+	Payload any `json:"payload"`
+
+	// Priority Message priority.
+	Priority string `json:"priority"`
+}
+
+// MessagesResponse defines model for MessagesResponse.
+type MessagesResponse struct {
+	Messages []MessageResponse `json:"messages"`
+}
+
 // PostAckJSONBody defines parameters for PostAck.
 type PostAckJSONBody = []openapi_types.UUID
+
+// PostEnqueueJSONBody defines parameters for PostEnqueue.
+type PostEnqueueJSONBody = any
 
 // PostEnqueueParams defines parameters for PostEnqueue.
 type PostEnqueueParams struct {
@@ -42,20 +69,20 @@ type GetQueueParams struct {
 // PostAckJSONRequestBody defines body for PostAck for application/json ContentType.
 type PostAckJSONRequestBody = PostAckJSONBody
 
+// PostEnqueueJSONRequestBody defines body for PostEnqueue for application/json ContentType.
+type PostEnqueueJSONRequestBody = PostEnqueueJSONBody
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 	// Acknowledge the processing of one or more messages.
 	// (POST /ack)
 	PostAck(ctx echo.Context) error
-	// Enqueue a new binary message.
+	// Enqueue a new JSON message.
 	// (POST /enqueue)
 	PostEnqueue(ctx echo.Context, params PostEnqueueParams) error
 	// Retrieve messages for the given priority.
 	// (GET /queue)
 	GetQueue(ctx echo.Context, params GetQueueParams) error
-	// Retrieve content of message
-	// (GET /queue/{id})
-	GetMessageContent(ctx echo.Context, id openapi_types.UUID) error
 }
 
 // ServerInterfaceWrapper converts echo contexts to parameters.
@@ -122,22 +149,6 @@ func (w *ServerInterfaceWrapper) GetQueue(ctx echo.Context) error {
 	return err
 }
 
-// GetMessageContent converts echo context to params.
-func (w *ServerInterfaceWrapper) GetMessageContent(ctx echo.Context) error {
-	var err error
-	// ------------- Path parameter "id" -------------
-	var id openapi_types.UUID
-
-	err = runtime.BindStyledParameterWithOptions("simple", "id", ctx.Param("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter id: %s", err))
-	}
-
-	// Invoke the callback with all the unmarshaled arguments
-	err = w.Handler.GetMessageContent(ctx, id)
-	return err
-}
-
 // This is a simple interface which specifies echo.Route addition functions which
 // are present on both echo.Echo and echo.Group, since we want to allow using
 // either of them for path registration
@@ -169,6 +180,5 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 	router.POST(baseURL+"/ack", wrapper.PostAck)
 	router.POST(baseURL+"/enqueue", wrapper.PostEnqueue)
 	router.GET(baseURL+"/queue", wrapper.GetQueue)
-	router.GET(baseURL+"/queue/:id", wrapper.GetMessageContent)
 
 }
