@@ -11,7 +11,7 @@ func NewServer(h serverhttp.ServerInterface) *echo.Echo {
 	e := echo.New()
 	e.HideBanner = true
 
-	serverhttp.RegisterHandlersWithBaseURL(e, h, "")
+	serverhttp.RegisterHandlersWithBaseURL(e, h, "/api")
 
 	return e
 }

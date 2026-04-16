@@ -17,9 +17,10 @@ func (s *Storage) SaveNamespaceRules(ctx context.Context, namespace string, rule
 	}
 
 	query, args, err := s.queryBuilder.
-		Update("rules").
-		Set("rules", squirrel.Expr("?::jsonb", jsonRules)).
-		Where(squirrel.Eq{"namespace": namespace}).
+		Insert("rules").
+		Columns("namespace", "rules").
+		Values(namespace, squirrel.Expr("?::jsonb", jsonRules)).
+		Suffix("ON CONFLICT (namespace) DO UPDATE SET rules = EXCLUDED.rules").
 		ToSql()
 
 	if err != nil {
