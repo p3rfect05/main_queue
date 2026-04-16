@@ -10,7 +10,7 @@ import (
 
 type Service struct {
 	postgresStorage PostgresStorage
-	priorityStorage PriorityStorage
+	priorityService PriorityService
 }
 
 type PostgresStorage interface {
@@ -21,13 +21,13 @@ type PostgresStorage interface {
 	GetMessageContentById(ctx context.Context, id uuid.UUID) ([]byte, error)
 }
 
-type PriorityStorage interface {
-	GetPriority(ctx context.Context, namespace string, headers map[string]string) (string, error)
+type PriorityService interface {
+	GetPriorityForNamespace(ctx context.Context, headers map[string]string, namespace string) (string, error)
 }
 
-func New(postgresStorage PostgresStorage, priorityStorage PriorityStorage) *Service {
+func New(postgresStorage PostgresStorage, priorityService PriorityService) *Service {
 	return &Service{
-		priorityStorage: priorityStorage,
+		priorityService: priorityService,
 		postgresStorage: postgresStorage,
 	}
 }

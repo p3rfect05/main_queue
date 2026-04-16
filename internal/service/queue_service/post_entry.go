@@ -10,7 +10,7 @@ import (
 )
 
 func (s *Service) PostEntry(ctx context.Context, namespace string, headers map[string]string, payload []byte) error {
-	priority, err := s.priorityStorage.GetPriority(ctx, namespace, headers)
+	priority, err := s.priorityService.GetPriorityForNamespace(ctx, headers, namespace)
 
 	if err != nil {
 		return fmt.Errorf("error getting priority %w", err)

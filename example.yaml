@@ -1,0 +1,30 @@
+namespaces:
+    market:
+        priority_scale:
+            - optional
+            - low
+            - medium
+            - high
+            - critical
+        headers:
+            x-user-plan:
+                default: medium
+                map:
+                    free: low
+                    vip: high
+                    enterprise: critical
+
+            x-client-type:
+                default: medium
+                map:
+                    internal: high
+                    partner: medium
+        strategy:
+            type: max            # max | min | avg | first_match
+            header_order: # нужно когда type=first_match
+                - x-user-plan
+                - x-client-type
+            avg:
+                rounding: ceil # floor | ceil | round
+
+        default_priority: low #  если нет заголовков

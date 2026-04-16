@@ -1,5 +1,4 @@
 gen_openapi:
-	oapi-codegen -config oapi-codegen.client.yaml docs/external/client-swagger.yaml
 	oapi-codegen -config oapi-codegen.server.yaml docs/openapi/server-swagger.yaml
 
 

@@ -13,10 +13,42 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for StrategyAvgAlgorithm.
+const (
+	Ceil  StrategyAvgAlgorithm = "Ceil"
+	Floor StrategyAvgAlgorithm = "Floor"
+	Round StrategyAvgAlgorithm = "Round"
+)
+
+// Defines values for StrategyStrategyType.
+const (
+	AVG        StrategyStrategyType = "AVG"
+	FIRSTMATCH StrategyStrategyType = "FIRSTMATCH"
+	MAX        StrategyStrategyType = "MAX"
+	MIN        StrategyStrategyType = "MIN"
+)
+
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	// Message Description of the error.
 	Message string `json:"message"`
+}
+
+// GetPriorityRequest defines model for GetPriorityRequest.
+type GetPriorityRequest struct {
+	Headers   map[string]string `json:"headers"`
+	Namespace string            `json:"namespace"`
+}
+
+// GetPriorityResponse defines model for GetPriorityResponse.
+type GetPriorityResponse struct {
+	Priority string `json:"priority"`
+}
+
+// HeaderRule defines model for HeaderRule.
+type HeaderRule struct {
+	DefaultPriority string            `json:"default_priority"`
+	ValueToPriority map[string]string `json:"value_to_priority"`
 }
 
 // MessageResponse defines model for MessageResponse.
@@ -40,6 +72,36 @@ type MessageResponse struct {
 // MessagesResponse defines model for MessagesResponse.
 type MessagesResponse struct {
 	Messages []MessageResponse `json:"messages"`
+}
+
+// RulesResponse defines model for RulesResponse.
+type RulesResponse struct {
+	DefaultPriority string                `json:"default_priority"`
+	HeaderRules     map[string]HeaderRule `json:"header_rules"`
+	PriorityScale   []string              `json:"priority_scale"`
+	Strategy        Strategy              `json:"strategy"`
+}
+
+// Strategy defines model for Strategy.
+type Strategy struct {
+	AvgAlgorithm *StrategyAvgAlgorithm `json:"avg_algorithm,omitempty"`
+	HeaderOrder  []string              `json:"header_order"`
+	StrategyType StrategyStrategyType  `json:"strategy_type"`
+}
+
+// StrategyAvgAlgorithm defines model for Strategy.AvgAlgorithm.
+type StrategyAvgAlgorithm string
+
+// StrategyStrategyType defines model for Strategy.StrategyType.
+type StrategyStrategyType string
+
+// UpdateRulesRequest defines model for UpdateRulesRequest.
+type UpdateRulesRequest struct {
+	DefaultPriority string                `json:"default_priority"`
+	HeaderRules     map[string]HeaderRule `json:"header_rules"`
+	Namespace       string                `json:"namespace"`
+	PriorityScale   []string              `json:"priority_scale"`
+	Strategy        Strategy              `json:"strategy"`
 }
 
 // PostAckJSONBody defines parameters for PostAck.
@@ -66,11 +128,23 @@ type GetQueueParams struct {
 	NumberOfMessages int `form:"number_of_messages" json:"number_of_messages"`
 }
 
+// GetRulesParams defines parameters for GetRules.
+type GetRulesParams struct {
+	// Namespace Имя неймспейса
+	Namespace string `form:"namespace" json:"namespace"`
+}
+
 // PostAckJSONRequestBody defines body for PostAck for application/json ContentType.
 type PostAckJSONRequestBody = PostAckJSONBody
 
 // PostEnqueueJSONRequestBody defines body for PostEnqueue for application/json ContentType.
 type PostEnqueueJSONRequestBody = PostEnqueueJSONBody
+
+// GetPriorityJSONRequestBody defines body for GetPriority for application/json ContentType.
+type GetPriorityJSONRequestBody = GetPriorityRequest
+
+// UpdateRulesJSONRequestBody defines body for UpdateRules for application/json ContentType.
+type UpdateRulesJSONRequestBody = UpdateRulesRequest
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -80,9 +154,18 @@ type ServerInterface interface {
 	// Enqueue a new JSON message.
 	// (POST /enqueue)
 	PostEnqueue(ctx echo.Context, params PostEnqueueParams) error
+
+	// (POST /priority)
+	GetPriority(ctx echo.Context) error
 	// Retrieve messages for the given priority.
 	// (GET /queue)
 	GetQueue(ctx echo.Context, params GetQueueParams) error
+
+	// (GET /rules)
+	GetRules(ctx echo.Context, params GetRulesParams) error
+
+	// (POST /rules)
+	UpdateRules(ctx echo.Context) error
 }
 
 // ServerInterfaceWrapper converts echo contexts to parameters.
@@ -114,6 +197,15 @@ func (w *ServerInterfaceWrapper) PostEnqueue(ctx echo.Context) error {
 
 	// Invoke the callback with all the unmarshaled arguments
 	err = w.Handler.PostEnqueue(ctx, params)
+	return err
+}
+
+// GetPriority converts echo context to params.
+func (w *ServerInterfaceWrapper) GetPriority(ctx echo.Context) error {
+	var err error
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.GetPriority(ctx)
 	return err
 }
 
@@ -149,6 +241,33 @@ func (w *ServerInterfaceWrapper) GetQueue(ctx echo.Context) error {
 	return err
 }
 
+// GetRules converts echo context to params.
+func (w *ServerInterfaceWrapper) GetRules(ctx echo.Context) error {
+	var err error
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetRulesParams
+	// ------------- Required query parameter "namespace" -------------
+
+	err = runtime.BindQueryParameter("form", true, true, "namespace", ctx.QueryParams(), &params.Namespace)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter namespace: %s", err))
+	}
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.GetRules(ctx, params)
+	return err
+}
+
+// UpdateRules converts echo context to params.
+func (w *ServerInterfaceWrapper) UpdateRules(ctx echo.Context) error {
+	var err error
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.UpdateRules(ctx)
+	return err
+}
+
 // This is a simple interface which specifies echo.Route addition functions which
 // are present on both echo.Echo and echo.Group, since we want to allow using
 // either of them for path registration
@@ -179,6 +298,9 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 
 	router.POST(baseURL+"/ack", wrapper.PostAck)
 	router.POST(baseURL+"/enqueue", wrapper.PostEnqueue)
+	router.POST(baseURL+"/priority", wrapper.GetPriority)
 	router.GET(baseURL+"/queue", wrapper.GetQueue)
+	router.GET(baseURL+"/rules", wrapper.GetRules)
+	router.POST(baseURL+"/rules", wrapper.UpdateRules)
 
 }

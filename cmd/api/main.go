@@ -38,6 +38,8 @@ func main() {
 
 	container.QueueService().StartRequeue(serverCtx, container.Config().RequeueTimeoutSeconds, container.Config().RequeueBatch)
 
+	container.GetRulesService().StartUpdatingRules(serverCtx, container.Config().UpdateRulesInMemory)
+	
 	httpServer := httptransport.NewServer(
 		container.GetHTTPHandlers(),
 	)
