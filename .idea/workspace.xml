@@ -5,41 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="421cf4fd-a289-4f48-8e19-64704406c26c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/internal/dto/rules.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/repository/inmemory/rules_of_namespace.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/get_rules_all_namespaces.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/repository/postgres/save_namespace_rules.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/priority_service/errors.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/priority_service/get_priority.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/priority_service/service.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/rules_service/errors.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/rules_service/get_rules_by_namespace.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/rules_service/save_namespace_rules.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/rules_service/service.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/rules_service/update_namespace_rules.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/service/rules_service/validate.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_priority/get_priority.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/transport/httptransport/get_rules/get_rules.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/internal/transport/httptransport/update_rules/update_rules.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cmd/api/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/cmd/api/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/external/client-swagger.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/openapi/server-swagger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/openapi/server-swagger.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gen/priorityhttpclient/openapi.gen.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/gen/serverhttp/openapi.gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/gen/serverhttp/openapi.gen.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/config/config.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/di/http-client.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/di/http-handler.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/http-handler.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/di/repository.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/repository.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/di/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/di/service.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/repository/priority_client/client.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/repository/priority_client/resolve_priority.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/post_entry.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/service/queue_service/service.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/service/queue_service/service.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/transport/httptransport/handlers.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/oapi-codegen.client.yaml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,7 +57,7 @@
     "git-widget-placeholder": "main",
     "go.import.settings.migrated": "true",
     "go.sdk.automatically.set": "true",
-    "last_opened_file_path": "/Users/alexander/GolandProjects/main_queue/internal/dto",
+    "last_opened_file_path": "/Users/alexander/GolandProjects/main_queue",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
@@ -106,11 +73,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/internal/dto" />
       <recent name="$PROJECT_DIR$/internal/repository/postgres" />
       <recent name="$PROJECT_DIR$/internal/transport/httptransport" />
       <recent name="$PROJECT_DIR$/internal/repository" />
-      <recent name="$PROJECT_DIR$/internal/service" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/build/migrations" />
